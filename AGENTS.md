@@ -104,13 +104,13 @@ All plugin exceptions extend `FlutterException`:
 - **Apache HttpClient 4.5.13** — HTTP downloads with proxy/auth support
 - **Semver4j 3.1.0** — Semantic version parsing and comparison
 - **Plexus Build API 0.0.7** — Incremental build context for IDE integration
-- **Lombok 1.18.34** — Boilerplate reduction (provided scope)
+- **Lombok 1.18.48** — Boilerplate reduction (provided scope)
 
 ### Build & Quality
 
 - **Maven Compiler Plugin 3.10.1** — Java 21 compilation
 - **Maven Surefire Plugin 3.5.1** — Test execution with JaCoCo agent
-- **JaCoCo 0.8.12** — Code coverage instrumentation and reporting
+- **JaCoCo 0.8.16** — Code coverage instrumentation and reporting
 - **SonarQube 3.9.1** — Static analysis and quality metrics
 - **Logback 1.5.12** — Test logging via SLF4J
 
