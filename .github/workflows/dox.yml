@@ -1,0 +1,26 @@
+# Copied unchanged from scripts/dox/gate/ in judo-ng, change it only there.
+name: Documentation rows
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check-dox:
+    name: AGENTS.md rows are current
+    # Runs code of the pull request: no secrets and no self-hosted runner
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check
+        env:
+          DOX_AUTHOR_TYPE: ${{ github.event.pull_request.user.type }}
+          DOX_HEAD_REF: ${{ github.head_ref }}
+          DOX_BASE_REF: ${{ github.base_ref }}
+        run: python3 .github/scripts/check-dox.py --base "origin/$DOX_BASE_REF" --mode warn
