@@ -28,7 +28,9 @@ import java.io.File;
 
 public class RepositoryCacheResolver implements CacheResolver {
 
-  private static final String GROUP_ID = "hu.blackbelt.flutter.maven/plugin";
+  // Dots, not slashes: Maven 3.10+ rejects group IDs containing '/'. The local path
+  // (dots mapped to '/') is unchanged, so existing caches still resolve.
+  private static final String GROUP_ID = "hu.blackbelt.flutter.maven.plugin";
   private final RepositorySystemSession repositorySystemSession;
 
   public RepositoryCacheResolver(RepositorySystemSession repositorySystemSession) {
