@@ -288,13 +288,17 @@ def main():
     parser.add_argument("--head", default="HEAD", help="commit to check (default: %(default)s)")
     parser.add_argument("--repo", default=".", help="repository (default: current directory)")
     parser.add_argument("--mode", choices=["fail", "warn"], default="fail",
-                        help="warn: print findings, but exit with 0")
+                        help="warn: print findings and errors, but exit with 0")
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8")
+    args = parser.parse_args()
     try:
-        return run(parser.parse_args(), os.environ)
+        return run(args, os.environ)
     except CheckError as e:
         print(f"check-dox: {e}", file=sys.stderr)
+        if args.mode == "warn":     # must not turn a pull request red, but must be visible
+            print(f"::warning title=check-dox did not run::{e}")
+            return 0
         return 2
 
 
